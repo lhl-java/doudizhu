@@ -1,0 +1,16 @@
+[submodule "art"]
+	path = art
+	url = ../doudizhu-image.git
+	branch = main
+[submodule "client"]
+	path = client
+	url = ../doudizhu-client.git
+	branch = main
+[submodule "server-ddz"]
+	path = server-ddz
+	url = ../doudizhu-server.git
+	branch = main
+[submodule "server-base"]
+	path = server-base
+	url = ../xuanming-server-base.git
+	branch = main
