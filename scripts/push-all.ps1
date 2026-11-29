@@ -1,5 +1,6 @@
 ﻿param(
     [switch]$CreateMissingReposWithGh,
+    [switch]$IncludeArtLfsForcePush,
     [switch]$SkipServerBase,
     [switch]$BypassLocalProxy = $true,
     [string]$Account = "lhl-java"
@@ -63,6 +64,15 @@ function Push-Repo {
     $localSha = (git -C $Dir rev-parse HEAD).Trim()
     $remoteLine = (& git -C $Dir @gitArgs ls-remote $pushUrl refs/heads/main)
     Write-Host "  Verified local=$localSha | remote=$remoteLine" -ForegroundColor Green
+}
+
+if ($IncludeArtLfsForcePush) {
+    $artPushUrl = "https://$Account@github.com/$Account/doudizhu-image.git"
+    $imgSrc = "E:\work\doudizhu-image"
+    Write-Host "==> [0/4] Pushing LFS-shrunk $Account/doudizhu-image (--force-with-lease)..." -ForegroundColor Cyan
+    & git -C $imgSrc @gitArgs lfs push --all $artPushUrl main
+    & git -C $imgSrc @gitArgs push --force-with-lease $artPushUrl HEAD:refs/heads/main
+    if ($LASTEXITCODE -ne 0) { throw "LFS force-with-lease push failed for $Account/doudizhu-image" }
 }
 
 Push-Repo -Dir (Join-Path $root "server-ddz") -RepoName "doudizhu-server" -StepLabel "[1/4]"

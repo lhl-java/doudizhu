@@ -25,6 +25,10 @@ Write-Host "==> Initializing 4 top-level submodules (art, client, server-ddz, se
 & git -C $root @gitArgs submodule update --init art client server-ddz
 & git -C $root @gitArgs submodule update --init --filter=tree:0 server-base
 
+$artDir = Join-Path $root "art"
+git -C $artDir lfs install --local
+& git -C $artDir @gitArgs lfs pull
+
 $baseDir = Join-Path $root "server-base"
 $hasUpstream = git -C $baseDir remote 2>$null | Where-Object { $_ -eq "upstream" }
 if (-not $hasUpstream) {
