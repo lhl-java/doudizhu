@@ -1,0 +1,5 @@
+{
+  "httpBaseUrl": "https://ddz.your-icp-domain.com",
+  "remoteArtBaseUrl": "https://ddz.your-icp-domain.com/cdn/DdzArt",
+  "preferWebSocketOnNative": true
+}
