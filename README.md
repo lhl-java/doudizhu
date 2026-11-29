@@ -20,6 +20,7 @@ doudizhu/                          # 父仓库 -> https://github.com/lhl-java/do
     ├── sync-proto.ps1             # 同步 server-ddz/proto/doudizhu -> Go & Unity C#
     ├── sync-art.ps1               # 从 art/assets/game 按 loading-plan.json 精选导出生产纹理到客户端
     ├── start-ddz-server.ps1       # 一键启动独立多人斗地主战斗服
+    ├── validate-all.ps1           # 一键全量校验（协议同步 + 美术同步 + Go 测试 + Unity 6 编译与场景校验）
     ├── sync-upstream-base.ps1     # 从上游 luyuan-cpp/xuanming-server-mmo 零冲突合并严重 Bug 修复
     └── push-all.ps1               # 远端建仓并授权后，按顺序推送全部子仓与父仓
 ```
@@ -47,9 +48,12 @@ doudizhu/                          # 父仓库 -> https://github.com/lhl-java/do
 # 3. 启动独立多人联机斗地主战斗服（默认 HTTP :18082 / TCP :19200 / WS :19201/ws）
 .\scripts\start-ddz-server.ps1
 
-# 4. 预览并零冲突同步上游 xuanming-server-mmo 的严重 Bug 修复
+# 4. 一键全量校验（Go 单测/跨端联机集成测试 + Unity 6 编译/场景/美术资源绑定）
+.\scripts\validate-all.ps1
+
+# 5. 预览并零冲突同步上游 xuanming-server-mmo 的严重 Bug 修复
 .\scripts\sync-upstream-base.ps1 -PreviewOnly
 
-# 5. 在 lhl-java 账号建好远端仓并登录后，一键按顺序推送全部仓库
+# 6. 在 lhl-java 账号建好远端仓并登录后，一键按顺序推送全部仓库
 .\scripts\push-all.ps1
 ```

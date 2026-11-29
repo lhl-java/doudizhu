@@ -30,7 +30,7 @@ foreach ($f in $routeObj.files) {
     [void]$relFiles.Add(($f -replace '\\', '/'))
 }
 
-# Include essential runtime JSON contracts alongside textures
+# Include runtime JSON contracts, FX timelines, and character animation keyframes
 $extraContracts = @(
     "assets/game/atlas.json",
     "assets/game/runtime-index.json",
@@ -56,6 +56,14 @@ Get-ChildItem -Path (Join-Path $artRoot "assets\characters") -Filter "character.
     $rel = $_.FullName.Substring($artRoot.Length + 1) -replace '\\', '/'
     [void]$relFiles.Add($rel)
 }
+Get-ChildItem -Path (Join-Path $artRoot "assets\fx") -Filter "*.timeline.json" -ErrorAction SilentlyContinue | ForEach-Object {
+    $rel = $_.FullName.Substring($artRoot.Length + 1) -replace '\\', '/'
+    [void]$relFiles.Add($rel)
+}
+Get-ChildItem -Path (Join-Path $artRoot "assets\animations\characters") -Filter "*.json" -ErrorAction SilentlyContinue | Where-Object { $_.Name -notlike "*.derivation.json" } | ForEach-Object {
+    $rel = $_.FullName.Substring($artRoot.Length + 1) -replace '\\', '/'
+    [void]$relFiles.Add($rel)
+}
 
 $copied = 0
 $totalBytes = [int64]0
@@ -76,4 +84,4 @@ foreach ($rel in ($relFiles | Sort-Object)) {
 }
 
 $mb = [math]::Round($totalBytes / 1MB, 2)
-Write-Host "==> Exported $copied production art & contract files (route=$Route, ${mb} MiB) -> $destRoot" -ForegroundColor Green
+Write-Host "==> Exported $copied production art, animation & FX contract files (route=$Route, ${mb} MiB) -> $destRoot" -ForegroundColor Green
