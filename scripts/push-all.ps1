@@ -9,7 +9,10 @@
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 
-$gitArgs = @()
+$gitArgs = @(
+    "-c", "http.postBuffer=524288000",
+    "-c", "http.version=HTTP/1.1"
+)
 if ($BypassLocalProxy) {
     $gitArgs += @(
         "-c", "http.https://github.com.proxy=",
