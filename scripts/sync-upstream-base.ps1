@@ -46,10 +46,12 @@ if ($PreviewOnly) {
 
 if ($CherryPickCommit) {
     Write-Host "==> Cherry-picking $CherryPickCommit into server-base..." -ForegroundColor Cyan
-    git -C $baseDir cherry-pick -x $CherryPickCommit
+    & git -C $baseDir @gitArgs cherry-pick -x $CherryPickCommit
+    if ($LASTEXITCODE -ne 0) { throw "cherry-pick failed ($LASTEXITCODE)" }
 } else {
     Write-Host "==> Fast-forwarding/merging upstream/main into server-base..." -ForegroundColor Cyan
-    git -C $baseDir merge --ff upstream/main -m "Sync upstream xuanming-server-mmo bugfixes into server-base"
+    & git -C $baseDir @gitArgs merge --ff upstream/main -m "Sync upstream xuanming-server-mmo bugfixes into server-base"
+    if ($LASTEXITCODE -ne 0) { throw "merge failed ($LASTEXITCODE)" }
 }
 
 Write-Host "==> Sync completed. Commit the updated server-base pointer in parent doudizhu repo when verified." -ForegroundColor Green

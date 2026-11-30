@@ -4,10 +4,10 @@
 
 | 子模块 | 仓库 | 职责边界 | 上游同步策略 |
 |---|---|---|---|
-| `art/` | `lhl-java/doudizhu-image` | 全套道家 Q 版美术原图、图集、来源记录与预览（无 Git LFS） | 保持独立提交历史，不强制改写 |
-| `client/` | `lhl-java/doudizhu-client` | Unity `6000.6.0f1` 跨 5 端客户端（PC / Android / iOS / WebGL / 微信小游戏） | 通过 `sync-proto.ps1` 与 `sync-art.ps1` 消费协议与生产美术 |
-| `server-ddz/` | `lhl-java/doudizhu-server` | 独立 Go 多人联机斗地主服务端（匹配/好友房 HTTP + TCP/WS 权威牌桌服） | 100% 独立演进，不碰上游 MMO 协议号与代码 |
-| `server-base/` | `lhl-java/xuanming-server-base` | 纯净跟踪 `luyuan-cpp/xuanming-server-mmo`（网关、登录、社交、支付、防沉迷底座） | **严禁在其中写斗地主代码**，上游修 Bug 时零冲突合并 |
+| `art/` | `lhl-java/doudizhu-image` | 全套道家 Q 版美术原图、图集、来源记录与预览（已通过 Git LFS 瘦身，pack ~12 MiB，运行时只导生产子集防止小游戏首包超限） | 独立美术仓，通过 `sync-art.ps1` / `build-cdn-art.ps1` 导出生产子集 |
+| `client/` | `lhl-java/doudizhu-client` | Unity `6000.6.0f1` 跨 5 端客户端（PC / Android / iOS / WebGL / 微信小游戏，默认统一 WSS/HTTPS） | 通过 `sync-proto.ps1` 与 `sync-art.ps1` 消费协议与生产美术 |
+| `server-ddz/` | `lhl-java/doudizhu-server` | 独立 Go 多人联机斗地主战斗服 + 局外平台桥接层（`internal/platform/` 独立隔离建房/票据/结算回调，不碰上游 MMO 代码） | 100% 独立演进，零侵入上游协议号与战斗服 |
+| `server-base/` | `lhl-java/xuanming-server-base` | 纯净跟踪 `luyuan-cpp/xuanming-server-mmo`（网关、登录、社交、支付、防沉迷底座） | **严禁在其中写斗地主代码**，上游修 Bug 时通过 `sync-upstream-base.ps1` 零冲突快进 |
 
 ## 2. 跨 5 端同桌联机网络架构
 

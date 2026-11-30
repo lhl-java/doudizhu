@@ -46,9 +46,9 @@ if ($CreateMissingReposWithGh) {
         try { gh repo view "$Account/xuanming-server-base" --json name 2>$null | Out-Null } catch { $baseExists = $false }
         if ($LASTEXITCODE -ne 0) { $baseExists = $false }
         if (-not $baseExists) {
-            Write-Host "  Forking luyuan-cpp/xuanming-server-mmo -> $Account/xuanming-server-base (Public)..." -ForegroundColor Yellow
-            gh repo fork luyuan-cpp/xuanming-server-mmo --fork-name xuanming-server-base --clone=false --default-branch-only
-            if ($LASTEXITCODE -ne 0) { throw "Failed to fork xuanming-server-base" }
+            Write-Host "  Creating public tracking repo $Account/xuanming-server-base (synced from luyuan-cpp/xuanming-server-mmo)..." -ForegroundColor Yellow
+            gh repo create "$Account/xuanming-server-base" --public --description "纯净跟踪 luyuan-cpp/xuanming-server-mmo 上游底座（《道友请出牌》零冲突同步平台底座）"
+            if ($LASTEXITCODE -ne 0) { throw "Failed to create $Account/xuanming-server-base" }
         }
     }
 }
@@ -67,12 +67,25 @@ function Push-Repo {
 }
 
 if ($IncludeArtLfsForcePush) {
+    $artDir = Join-Path $root "art"
     $artPushUrl = "https://$Account@github.com/$Account/doudizhu-image.git"
-    $imgSrc = "E:\work\doudizhu-image"
-    Write-Host "==> [0/4] Pushing LFS-shrunk $Account/doudizhu-image (--force-with-lease)..." -ForegroundColor Cyan
-    & git -C $imgSrc @gitArgs lfs push --all $artPushUrl main
-    & git -C $imgSrc @gitArgs push --force-with-lease $artPushUrl HEAD:refs/heads/main
-    if ($LASTEXITCODE -ne 0) { throw "LFS force-with-lease push failed for $Account/doudizhu-image" }
+    Write-Host "==> [0/4] Pushing LFS-shrunk $Account/doudizhu-image..." -ForegroundColor Cyan
+    & git -C $artDir @gitArgs lfs push --all $artPushUrl main
+    if ($LASTEXITCODE -ne 0) { throw "LFS object push failed for $Account/doudizhu-image" }
+    $remoteArtLine = (& git -C $artDir @gitArgs ls-remote $artPushUrl refs/heads/main)
+    $remoteArtSha = if ($remoteArtLine) { ($remoteArtLine -split "\s+")[0] } else { "" }
+    $localArtSha = (git -C $artDir rev-parse HEAD).Trim()
+    if ($remoteArtSha -eq $localArtSha) {
+        Write-Host "  doudizhu-image already up to date at $localArtSha" -ForegroundColor Green
+    } elseif ($remoteArtSha) {
+        & git -C $artDir @gitArgs push "--force-with-lease=refs/heads/main:$remoteArtSha" $artPushUrl HEAD:refs/heads/main
+        if ($LASTEXITCODE -ne 0) { throw "LFS force-with-lease push failed for $Account/doudizhu-image" }
+    } else {
+        & git -C $artDir @gitArgs push $artPushUrl HEAD:refs/heads/main
+        if ($LASTEXITCODE -ne 0) { throw "LFS push failed for $Account/doudizhu-image" }
+    }
+    $verifyArt = (& git -C $artDir @gitArgs ls-remote $artPushUrl refs/heads/main)
+    Write-Host "  Verified local=$localArtSha | remote=$verifyArt" -ForegroundColor Green
 }
 
 Push-Repo -Dir (Join-Path $root "server-ddz") -RepoName "doudizhu-server" -StepLabel "[1/4]"
