@@ -55,7 +55,7 @@ if ($CreateMissingReposWithGh) {
 
 function Push-Repo {
     param([string]$Dir, [string]$RepoName, [string]$StepLabel)
-    $pushUrl = "https://$Account@github.com/$Account/$RepoName.git"
+    $pushUrl = "https://github.com/$Account/$RepoName.git"
     Write-Host "==> $StepLabel Pushing $Account/$RepoName..." -ForegroundColor Cyan
     & git -C $Dir @gitArgs push $pushUrl HEAD:refs/heads/main
     if ($LASTEXITCODE -ne 0) {
@@ -68,7 +68,7 @@ function Push-Repo {
 
 if ($IncludeArtLfsForcePush) {
     $artDir = Join-Path $root "art"
-    $artPushUrl = "https://$Account@github.com/$Account/doudizhu-image.git"
+    $artPushUrl = "https://github.com/$Account/doudizhu-image.git"
     Write-Host "==> [0/4] Pushing LFS-shrunk $Account/doudizhu-image..." -ForegroundColor Cyan
     & git -C $artDir @gitArgs lfs push --all $artPushUrl main
     if ($LASTEXITCODE -ne 0) { throw "LFS object push failed for $Account/doudizhu-image" }
