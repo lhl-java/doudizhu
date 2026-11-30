@@ -68,8 +68,10 @@ if ($CherryPickCommit) {
     if ($LASTEXITCODE -ne 0) { throw "cherry-pick failed ($LASTEXITCODE)" }
 } else {
     Write-Host "==> Syncing exact upstream/main tree ($($upstreamHead.Substring(0,8))) into server-base..." -ForegroundColor Cyan
-    # Preserve zero local edits to upstream files -> guaranteed 0-conflict tree sync
+    # Preserve zero local edits to upstream code -> guaranteed 0-conflict tree sync
     git -C $baseDir read-tree --reset -u $upstreamHead
+    # Exclude upstream MMO GitHub Actions workflows so downstream mirror never runs MMO CI or requires workflow token scope
+    git -C $baseDir rm -rf --ignore-unmatch .github/workflows | Out-Null
     @"
 {
   "upstream": "https://github.com/luyuan-cpp/xuanming-server-mmo.git",
