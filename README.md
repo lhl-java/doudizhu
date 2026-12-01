@@ -6,7 +6,7 @@
 
 ```text
 doudizhu/                          # 父仓库 -> https://github.com/lhl-java/doudizhu.git
-├── art/                           # submodule -> ../doudizhu-image.git（Git LFS 瘦身管理，含 5 张生产图集 atlas-00..04、222 帧与 .generation.json 来源回执）
+├── art/                           # submodule -> ../doudizhu-image.git（Git LFS 瘦身管理，含 5 张生产图集 atlas-00..04、224 帧与 .generation.json 来源回执）
 ├── client/                        # submodule -> ../doudizhu-client.git（Unity 跨全平台客户端：PC/Android/iOS/WebGL/微信等 12 个小游戏渠道）
 ├── server-ddz/                    # submodule -> ../doudizhu-server.git（完全独立的 Go 多人联机斗地主服务端：HTTP匹配/好友房 + TCP + WSS）
 ├── server-base/                   # submodule -> ../xuanming-server-base.git（纯净跟踪 luyuan-cpp/xuanming-server-mmo，零斗地主业务侵入）
@@ -51,6 +51,7 @@ doudizhu/                          # 父仓库 -> https://github.com/lhl-java/do
 | **仙门大奖赛（锦标赛）** | `ROOM_MODE_TOURNAMENT` | HTTP `/api/ddz/tournaments` & `/api/ddz/tournament/join`，含「青云免费快速赛 / 天地癞子杯 / 二人闪电杯」与冠军殿堂 |
 | **多模式好友房** | `/api/ddz/friend/create` | 6 位房号建房，支持大厅一键切换以上 7 种玩法开黑 |
 | **道门残局挑战 & 在线观战** | `ROOM_MODE_PUZZLE` / `is_spectator` | 5 关权威校验残局首通发豆 + 实时零泄牌在线观战 + 战绩逐手回放 |
+| **永不过期游历通行证 & 良心直购** | `/api/ddz/journey` `/api/ddz/rewarded-bonus` `/api/ddz/monetization/unlock` | 永不赛季清零逼肝、0 数值纯外观直购、PC/主机 DLC、小游戏纯自愿激励视频 + 永久免广告特权卡、多人房间牌桌主题全桌视觉共享（`shared_table_theme`） |
 
 ## 常用命令
 
