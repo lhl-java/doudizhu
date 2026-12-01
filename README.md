@@ -6,7 +6,7 @@
 
 ```text
 doudizhu/                          # 父仓库 -> https://github.com/lhl-java/doudizhu.git
-├── art/                           # submodule -> ../doudizhu-image.git（Git LFS 瘦身管理，含 5 张生产图集 atlas-00..04、224 帧与 .generation.json 来源回执）
+├── art/                           # submodule -> ../doudizhu-image.git（Git LFS 瘦身管理，含 5 张生产图集 atlas-00..04、225 帧与 .generation.json 来源回执）
 ├── client/                        # submodule -> ../doudizhu-client.git（Unity 跨全平台客户端：PC/Android/iOS/WebGL/微信等 12 个小游戏渠道）
 ├── server-ddz/                    # submodule -> ../doudizhu-server.git（完全独立的 Go 多人联机斗地主服务端：HTTP匹配/好友房 + TCP + WSS）
 ├── server-base/                   # submodule -> ../xuanming-server-base.git（纯净跟踪 luyuan-cpp/xuanming-server-mmo，零斗地主业务侵入）
@@ -48,7 +48,7 @@ doudizhu/                          # 父仓库 -> https://github.com/lhl-java/do
 | **Tier 7 · 欢乐抢地主** | `ROOM_MODE_GRAB_LANDLORD` | 「叫地主 → 抢地主(×2) → 原叫主终局反抢」经典腾讯欢乐抢主流程 |
 | **Tier 8 · 二人极速让牌** | `ROOM_MODE_TWO_PLAYER` | 2 座极速对决、去 3/4 共 **46 张牌**、每抢一次地主让牌 +1（最多让 4 张）且倍率 ×2，农民剩牌 `<= 让牌数` 即直接判胜 |
 | **Tier 9 · 疯狂换三张** | `ROOM_MODE_SWAP_THREE` | 发牌后进入 `PHASE_SWAP_THREE` 同步选 3 张手牌顺时针互换，超时/补位自动择弱换牌 |
-| **仙门大奖赛（锦标赛）** | `ROOM_MODE_TOURNAMENT` | HTTP `/api/ddz/tournaments` & `/api/ddz/tournament/join`，含「青云免费快速赛 / 天地癞子杯 / 二人闪电杯」与冠军殿堂 |
+| **仙门大奖赛 & 五关翻倍闯关赛** | `ROOM_MODE_TOURNAMENT` | 3 轮淘汰晋级制（初赛 1× → 复赛 2× → 决赛 4×）+ 5 关翻倍闯关（1×→2×→4×→8×→16×）；每晋级一轮**底分/欢乐豆/仙门奖券/大师分**同步翻倍，支持「晋级续战」或「见好就收落袋」，奖券可免费兑换商城纯外观 |
 | **多模式好友房** | `/api/ddz/friend/create` | 6 位房号建房，支持大厅一键切换以上 7 种玩法开黑 |
 | **道门残局挑战 & 在线观战** | `ROOM_MODE_PUZZLE` / `is_spectator` | 5 关权威校验残局首通发豆 + 实时零泄牌在线观战 + 战绩逐手回放 |
 | **永不过期游历通行证 & 良心直购** | `/api/ddz/journey` `/api/ddz/rewarded-bonus` `/api/ddz/monetization/unlock` | 永不赛季清零逼肝、0 数值纯外观直购、PC/主机 DLC、小游戏纯自愿激励视频 + 永久免广告特权卡、多人房间牌桌主题全桌视觉共享（`shared_table_theme`） |
