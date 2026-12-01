@@ -1,10 +1,13 @@
 param(
-    [string]$UnityExe = "E:\u3d\6000.6.0f1\Editor\Unity.exe",
+    [string]$UnityExe = "",
     [switch]$SkipUnity
 )
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
+. (Join-Path $PSScriptRoot "resolve-tools.ps1")
+
+$UnityExe = Resolve-UnityExe -PreferredPath $UnityExe
 
 Write-Host "==> [1/4] Syncing Protobuf contracts (Go + Unity C#)..." -ForegroundColor Cyan
 & pwsh -NoProfile -ExecutionPolicy Bypass -File (Join-Path $root "scripts\sync-proto.ps1")
@@ -24,8 +27,8 @@ try {
     Pop-Location
 }
 
-if (-not $SkipUnity -and (Test-Path $UnityExe)) {
-    Write-Host "==> [4/4] Validating Unity 6 client compilation, scene & art bindings..." -ForegroundColor Cyan
+if (-not $SkipUnity -and $UnityExe -and (Test-Path $UnityExe)) {
+    Write-Host "==> [4/4] Validating Unity client compilation, scene & art bindings ($UnityExe)..." -ForegroundColor Cyan
     $clientDir = Join-Path $root "client"
     $logFile = Join-Path $clientDir "Logs\unity-validate.log"
     New-Item -ItemType Directory -Force (Split-Path -Parent $logFile) | Out-Null
@@ -37,11 +40,11 @@ if (-not $SkipUnity -and (Test-Path $UnityExe)) {
     ) -Wait -PassThru
     if ($proc.ExitCode -ne 0) {
         if (Test-Path $logFile) { Get-Content $logFile -Tail 60 }
-        throw "Unity 6 validation failed ($($proc.ExitCode))"
+        throw "Unity validation failed ($($proc.ExitCode))"
     }
     Get-Content (Join-Path $clientDir "Logs\DdzOnlineValidation.txt")
 } else {
-    Write-Host "==> [4/4] Skipped Unity batchmode validation." -ForegroundColor Yellow
+    Write-Host "==> [4/4] Skipped Unity batchmode validation (Unity not found or -SkipUnity)." -ForegroundColor Yellow
 }
 
 Write-Host "==> ALL VALIDATIONS PASSED!" -ForegroundColor Green
