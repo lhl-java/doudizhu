@@ -6,7 +6,7 @@
 
 ```text
 doudizhu/                          # 父仓库 -> https://github.com/lhl-java/doudizhu.git
-├── art/                           # submodule -> ../doudizhu-image.git（Git LFS 瘦身管理，含 5 张生产图集 atlas-00..04、225 帧与 .generation.json 来源回执）
+├── art/                           # submodule -> ../doudizhu-image.git（Git LFS 瘦身管理，含 6 张生产图集 atlas-00..05、227 帧与 .generation.json 来源回执）
 ├── client/                        # submodule -> ../doudizhu-client.git（Unity 跨全平台客户端：PC/Android/iOS/WebGL/微信等 12 个小游戏渠道）
 ├── server-ddz/                    # submodule -> ../doudizhu-server.git（完全独立的 Go 多人联机斗地主服务端：HTTP匹配/好友房 + TCP + WSS）
 ├── server-base/                   # submodule -> ../xuanming-server-base.git（纯净跟踪 luyuan-cpp/xuanming-server-mmo，零斗地主业务侵入）
@@ -40,16 +40,18 @@ doudizhu/                          # 父仓库 -> https://github.com/lhl-java/do
 
 | 场次 / 入口 | 协议枚举 (`RoomMode`) | 核心规则与特色 |
 | :--- | :--- | :--- |
-| **Tier 1 / 2 · 经典新手 / 进阶场** | `ROOM_MODE_CLASSIC` | 3 人 54 张标准叫分（不叫 / 1 / 2 / 3 分）、加倍 / 超级加倍、明牌 ×2、聚宝盆彩金 |
+| **Tier 1 / 2 · 经典新手 / 进阶场** | `ROOM_MODE_CLASSIC` | 3 人 54 张标准叫分（不叫 / 1 / 2 / 3 分）、**掀底牌翻倍**（双王/豹子/同花顺×4 · 同花/顺子×3 · 单王×2）、加倍 / 超级加倍、明牌 ×2、聚宝盆彩金 |
 | **Tier 3 · 紫霄排位场** | `ROOM_MODE_RANKED` | 道境段位（炼气 → 大乘仙尊 8 阶）与连胜排行实时持久化 |
-| **Tier 4 · 天劫不洗牌** | `ROOM_MODE_NO_SHUFFLE` | 聚簇发牌引擎（高频顺子/连对/炸弹对轰）+ 炸弹/春天翻倍 |
+| **Tier 4 · 天劫不洗牌** | `ROOM_MODE_NO_SHUFFLE` | 聚簇发牌引擎（高频顺子/连对/炸弹对轰）+ 掀底牌翻倍 + 炸弹/春天翻倍 |
 | **Tier 5 · 仙符单癞子** | `ROOM_MODE_LAIZI` | 确认地主后随机翻出 1 张癞子（3–2 百搭，大小王不可替代），完整炸弹阶梯：`软炸(×2) < 硬炸(×2) < 纯癞子炸(×4) < 王炸` |
 | **Tier 6 · 天地双癞子** | `ROOM_MODE_TIANDI_LAIZI` | 发牌翻天癞、定地主翻不重复地癞（最多 8 张百搭），手牌金色「癞」角标与全癞子智能提示 |
-| **Tier 7 · 欢乐抢地主** | `ROOM_MODE_GRAB_LANDLORD` | 「叫地主 → 抢地主(×2) → 原叫主终局反抢」经典腾讯欢乐抢主流程 |
+| **Tier 7 · 欢乐抢地主** | `ROOM_MODE_GRAB_LANDLORD` | 「叫地主 → 抢地主(×2) → 原叫主终局反抢」经典腾讯欢乐抢主流程 + 掀底牌翻倍 |
 | **Tier 8 · 二人极速让牌** | `ROOM_MODE_TWO_PLAYER` | 2 座极速对决、去 3/4 共 **46 张牌**、每抢一次地主让牌 +1（最多让 4 张）且倍率 ×2，农民剩牌 `<= 让牌数` 即直接判胜 |
 | **Tier 9 · 疯狂换三张** | `ROOM_MODE_SWAP_THREE` | 发牌后进入 `PHASE_SWAP_THREE` 同步选 3 张手牌顺时针互换，超时/补位自动择弱换牌 |
+| **Tier 10 · 2v2 组队开黑** | `ROOM_MODE_TEAM_2V2` | 4 座组队（青龙队 0+2 vs 朱雀队 1+3）、54 张 27 vs 27 免叫地主直入加倍、**自动私密队友看牌**、**队友接风（`is_jiefeng`）**、双游完胜 ×2 零和结算 |
+| **Tier 11 · 四人两副牌（108 张）** | `ROOM_MODE_FOUR_PLAYER` | 4 座 1 地主 vs 3 农民、108 张两副牌（每人 25 张 + 8 张底牌，地主 33 张双行手牌展示）、**4~8 炸梯级压制 & 四王天王炸(×4)**、8 张底牌奇缘翻倍、`±3x / ∓1x` 零和结算 |
 | **仙门大奖赛 & 五关翻倍闯关赛** | `ROOM_MODE_TOURNAMENT` | 3 轮淘汰晋级制（初赛 1× → 复赛 2× → 决赛 4×）+ 5 关翻倍闯关（1×→2×→4×→8×→16×）；每晋级一轮**底分/欢乐豆/仙门奖券/大师分**同步翻倍，支持「晋级续战」或「见好就收落袋」，奖券可免费兑换商城纯外观 |
-| **多模式好友房** | `/api/ddz/friend/create` | 6 位房号建房，支持大厅一键切换以上 7 种玩法开黑 |
+| **多模式好友房** | `/api/ddz/friend/create` | 6 位房号建房，支持大厅一键切换以上 9 种玩法开黑（含 2v2 组队与四人两副牌） |
 | **道门残局挑战 & 在线观战** | `ROOM_MODE_PUZZLE` / `is_spectator` | 5 关权威校验残局首通发豆 + 实时零泄牌在线观战 + 战绩逐手回放 |
 | **永不过期游历通行证 & 良心直购** | `/api/ddz/journey` `/api/ddz/rewarded-bonus` `/api/ddz/monetization/unlock` | 永不赛季清零逼肝、0 数值纯外观直购、PC/主机 DLC、小游戏纯自愿激励视频 + 永久免广告特权卡、多人房间牌桌主题全桌视觉共享（`shared_table_theme`） |
 
