@@ -4,7 +4,7 @@
 
 | 子模块 | 仓库（归属 `lhl-java`） | 职责边界 | 上游同步 / 包体控制策略 |
 |---|---|---|---|
-| `art/` | `lhl-java/doudizhu-image` | 道家 Q 版 + 春节招财美术源图、6 张生产图集（`atlas-00..05`，227 帧）、动画/特效清单与 `.generation.json` 来源回执 | Git LFS 瘦身管理二进制大文件；运行时经 `scripts/sync-art.ps1` 与 `scripts/build-cdn-art.ps1` 仅导出生产子集（~69.5 MiB CDN 分包），杜绝小游戏首包超限 |
+| `art/` | `lhl-java/doudizhu-image` | 道家 Q 版 + 春节招财美术源图、6 张生产图集（`atlas-00..05`，231 帧）、动画/特效清单与 `.generation.json` 来源回执 | Git LFS 瘦身管理二进制大文件；运行时经 `scripts/sync-art.ps1` 与 `scripts/build-cdn-art.ps1` 仅导出生产子集（~69.8 MiB CDN 分包），杜绝小游戏首包超限 |
 | `client/` | `lhl-java/doudizhu-client` | Unity 全平台客户端（3 大运行时底座 + `IPlatformService` 适配层 + 主机手柄焦点导航 + 场景内完整挂载 `EventSystem` & `StandaloneInputModule`） | 通过 `scripts/sync-proto.ps1`、`scripts/sync-art.ps1` 与 `scripts/build-clients.ps1` 消费契约并输出 PC / 瘦身 WebGL 小游戏包（~15 MiB） |
 | `server-ddz/` | `lhl-java/doudizhu-server` | 完全独立的多人实时斗地主 Go 战斗服（HTTP/CORS + TCP + WSS）、11 场次规则引擎、多轮晋级大奖赛、良心商业化账本与 `internal/platform/` 平台桥接层 | 100% 独立演进，零依赖、零侵入上游 MMO 战斗服与协议号 |
 | `server-base/` | `lhl-java/xuanming-server-base` | 纯净跟踪上游 `luyuan-cpp/xuanming-server-mmo`（已配置 `upstream` 远端），提供局外通用账号/登录/社交/支付/防沉迷底座 | **严禁在 `server-base/` 内写入斗地主业务代码**；上游修复 Bug 时通过 `scripts/sync-upstream-base.ps1` 低冲突快进合并 |
@@ -19,7 +19,7 @@
    - 所有面向客户端的响应均采用扁平结构体与定型数组字段（如 `tiers`、`tables`、`items`、`tasks`、`milestones`、`claimed_task_ids`、`puzzles`、`tournaments`、`replays`），同时兼容 `Newtonsoft.Json` 与 Unity `JsonUtility`。
 3. **实时牌桌协议与全玩法覆盖（2 / 3 / 4 人同桌跨端联机）**：
    - TCP (`:19200`) 与二进制 WebSocket (`:19201/ws` → Nginx 443 WSS) 承载字节级一致的 Muduo Protobuf 帧 `[len:4B BE][nameLen:4B BE][typeName\0][protobuf][adler32:4B BE]`。
-   - 已完整落地欢乐斗地主全系 11 个匹配场次与 9 模式好友房：经典 / 排位 / 天劫不洗牌 / 仙符单癞子 / 天地双癞子 / 欢乐抢地主 / 二人极速 46 张让牌 / 疯狂换三张 / **2v2 组队开黑（队友自动私密看牌 + 队友接风 `is_jiefeng` + 双游完胜）** / **四人两副牌 108 张（5~8 炸 & 四王天王炸 + 8 张底牌）**，全模式支持**掀底牌翻倍**、多轮晋级翻倍大奖赛（见好就收 + 仙门奖券免费兑外观）、5 关权威残局、实时零泄牌观战与断线重连恢复。
+   - 已完整落地欢乐斗地主 + JJ 斗地主全系玩法：11 个匹配场次、9 模式好友房（含 2v2 组队看牌接风与四人 108 张两副牌 5~8 炸/四王天王炸）、全模式**掀底牌翻倍**、**JJ 打立出局 + 3 强定局 3 副轮庄决赛**（`/api/ddz/jj-cup/*` 满人即开）、**地主反加倍（`PHASE_REDOUBLING`）+ 分级明牌（×5/×3/×2）+ 按场次封顶保护**、**智能拖选成顺/成连对 + 报单/报双警报 + 0 数值飞行互动表情**、**20 关道门残局塔（免费无限悔牌 `UndoPuzzleMoveReq`）**、步进战绩复盘与实时零泄牌观战。
 
 ## 3. 全主流平台 Unity 客户端底座设计
 

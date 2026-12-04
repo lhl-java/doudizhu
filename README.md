@@ -6,7 +6,7 @@
 
 ```text
 doudizhu/                          # 父仓库 -> https://github.com/lhl-java/doudizhu.git
-├── art/                           # submodule -> ../doudizhu-image.git（Git LFS 瘦身管理，含 6 张生产图集 atlas-00..05、227 帧与 .generation.json 来源回执）
+├── art/                           # submodule -> ../doudizhu-image.git（Git LFS 瘦身管理，含 6 张生产图集 atlas-00..05、231 帧与 .generation.json 来源回执）
 ├── client/                        # submodule -> ../doudizhu-client.git（Unity 跨全平台客户端：PC/Android/iOS/WebGL/微信等 12 个小游戏渠道）
 ├── server-ddz/                    # submodule -> ../doudizhu-server.git（完全独立的 Go 多人联机斗地主服务端：HTTP匹配/好友房 + TCP + WSS）
 ├── server-base/                   # submodule -> ../xuanming-server-base.git（纯净跟踪 luyuan-cpp/xuanming-server-mmo，零斗地主业务侵入）
@@ -51,8 +51,10 @@ doudizhu/                          # 父仓库 -> https://github.com/lhl-java/do
 | **Tier 10 · 2v2 组队开黑** | `ROOM_MODE_TEAM_2V2` | 4 座组队（青龙队 0+2 vs 朱雀队 1+3）、54 张 27 vs 27 免叫地主直入加倍、**自动私密队友看牌**、**队友接风（`is_jiefeng`）**、双游完胜 ×2 零和结算 |
 | **Tier 11 · 四人两副牌（108 张）** | `ROOM_MODE_FOUR_PLAYER` | 4 座 1 地主 vs 3 农民、108 张两副牌（每人 25 张 + 8 张底牌，地主 33 张双行手牌展示）、**4~8 炸梯级压制 & 四王天王炸(×4)**、8 张底牌奇缘翻倍、`±3x / ∓1x` 零和结算 |
 | **仙门大奖赛 & 五关翻倍闯关赛** | `ROOM_MODE_TOURNAMENT` | 3 轮淘汰晋级制（初赛 1× → 复赛 2× → 决赛 4×）+ 5 关翻倍闯关（1×→2×→4×→8×→16×）；每晋级一轮**底分/欢乐豆/仙门奖券/大师分**同步翻倍，支持「晋级续战」或「见好就收落袋」，奖券可免费兑换商城纯外观 |
+| **JJ 斗地主 · 打立出局 + 定局3副决赛** | `/api/ddz/jj-cup/state` `/join` `/next` | 满人即开（6人/9人 0 等待不逼打卡）；初赛**打立出局**（底分递增 + 动态淘汰线）→ 3 强**定局 3 副轮庄决赛**，按名次颁发大师分 + 仙门奖券 + 冠军荣耀榜 |
+| **高端局心理博弈 & 极致牌桌手感** | `PHASE_REDOUBLING` / `OpenHandReq` / `ChatReq` | 农民加倍后地主可免费**回敬反加倍 ×2**；分级明牌（等待「明牌开始 ×5」/ 叫分「明牌抢攻 ×3」/ 常规 ×2）；按场次防破产封顶（新手 64× ~ 高阶 2048×）；**智能拖选成顺/成连对** + **报单/报双高燃警钟** + **0 数值飞行互动表情** |
 | **多模式好友房** | `/api/ddz/friend/create` | 6 位房号建房，支持大厅一键切换以上 9 种玩法开黑（含 2v2 组队与四人两副牌） |
-| **道门残局挑战 & 在线观战** | `ROOM_MODE_PUZZLE` / `is_spectator` | 5 关权威校验残局首通发豆 + 实时零泄牌在线观战 + 战绩逐手回放 |
+| **20 关道门残局塔 & 步进复盘 & 观战** | `ROOM_MODE_PUZZLE` / `UndoPuzzleMoveReq` | 20 关阶梯残局塔（初窥/精妙/宗师/仙尊 4 阶，**免费无限次「悔牌一步」** + 重开本关 + 首通发豆）+ 逐手步进战绩复盘 + 实时零泄牌在线观战 |
 | **永不过期游历通行证 & 良心直购** | `/api/ddz/journey` `/api/ddz/rewarded-bonus` `/api/ddz/monetization/unlock` | 永不赛季清零逼肝、0 数值纯外观直购、PC/主机 DLC、小游戏纯自愿激励视频 + 永久免广告特权卡、多人房间牌桌主题全桌视觉共享（`shared_table_theme`） |
 
 ## 常用命令
