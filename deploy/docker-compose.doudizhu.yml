@@ -8,15 +8,23 @@ services:
       - "-http=:18082"
       - "-tcp=:19200"
       - "-ws=:19201"
+      - "-data-file=/app/run/ddz_state.json"
       - "-public-tcp=${DDZ_PUBLIC_TCP:-127.0.0.1:19200}"
       - "-public-ws=${DDZ_PUBLIC_WS:-ws://127.0.0.1:19201/ws}"
       - "-platform-url=${DDZ_PLATFORM_URL:-}"
       - "-platform-key=${DDZ_PLATFORM_KEY:-}"
+      - "-admin-key=${DDZ_ADMIN_KEY:-}"
       - "-ticket-secret=${DDZ_TICKET_SECRET:-}"
+      - "-session-secret=${DDZ_SESSION_SECRET:-}"
+      - "-require-session-auth=${DDZ_REQUIRE_SESSION_AUTH:-false}"
+      - "-receipt-secret=${DDZ_RECEIPT_SECRET:-}"
+      - "-ad-ssv-secret=${DDZ_AD_SSV_SECRET:-}"
+    volumes:
+      - ./run:/app/run
     ports:
-      - "18082:18082"
+      - "127.0.0.1:18082:18082"
       - "19200:19200"
-      - "19201:19201"
+      - "127.0.0.1:19201:19201"
     restart: unless-stopped
 
   ws-edge:

@@ -9,18 +9,18 @@ function Resolve-UnityExe {
     $candidates = New-Object System.Collections.Generic.List[string]
 
     # 1. Unity Hub metadata (Windows / macOS / Linux)
-    $hubJson = Join-Path $env:APPDATA "UnityHub\secondaryInstallPath.json"
-    if ($env:APPDATA -and (Test-Path $hubJson)) {
-        try {
+    try {
+        $hubJson = Join-Path $env:APPDATA "UnityHub\secondaryInstallPath.json"
+        if ($env:APPDATA -and (Test-Path $hubJson -ErrorAction SilentlyContinue)) {
             $baseDir = (Get-Content $hubJson -Raw).Trim().Trim('"')
-            if ($baseDir -and (Test-Path $baseDir)) {
+            if ($baseDir -and (Test-Path $baseDir -ErrorAction SilentlyContinue)) {
                 Get-ChildItem -Path $baseDir -Directory -ErrorAction SilentlyContinue | ForEach-Object {
                     $exe = Join-Path $_.FullName "Editor\Unity.exe"
-                    if (Test-Path $exe) { $candidates.Add($exe) }
+                    if (Test-Path $exe -ErrorAction SilentlyContinue) { $candidates.Add($exe) }
                 }
             }
-        } catch {}
-    }
+        }
+    } catch {}
 
     # 2. Standard ProgramFiles Unity Hub installs
     foreach ($pf in @($env:ProgramFiles, ${env:ProgramFiles(x86)})) {
